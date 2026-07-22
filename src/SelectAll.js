@@ -22,14 +22,14 @@ class SelectAllButton extends Component {
   getRootRef = c => (this.root = c)
 
   render() {
-    return (
-      <this.props.component
-        ref={this.getRootRef}
-        className={`selectable-select-all ${this.props.className}`}
-        onClick={this.context.selectable.selectAll}
-      >
-        {this.props.children}
-      </this.props.component>
+    return React.createElement(
+      this.props.component,
+      {
+        ref: this.getRootRef,
+        className: `selectable-select-all ${this.props.className}`,
+        onClick: this.context.selectable.selectAll,
+      },
+      this.props.children
     )
   }
 }

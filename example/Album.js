@@ -1,24 +1,26 @@
 import React from 'react'
-import { createSelectable } from '../src'
-import Label from './Label'
+import { createSelectable } from '../src/index.js'
+import Label from './Label.js'
 
-const Album = ({
+function Album({
   selectableRef, selected, selecting, title, year,
-}) => (
-  <div
-    ref={selectableRef}
-    className={`
+}) {
+  return React.createElement(
+    'div',
+    {
+      ref: selectableRef,
+      className: `
       ${(year === 10 || year === 27) && 'not-selectable'}
       item
       ${selecting && 'selecting'}
       ${selected && 'selected'}
-    `}
-  >
-    <div className="tick">+</div>
-    <h2>{title}</h2>
-    <small>{year}</small>
-    <Label selected={selected} selecting={selecting} />
-  </div>
-)
+    `,
+    },
+    React.createElement('div', { className: 'tick' }, '+'),
+    React.createElement('h2', null, title),
+    React.createElement('small', null, year),
+    React.createElement(Label, { selected, selecting })
+  )
+}
 
 export default createSelectable(Album)

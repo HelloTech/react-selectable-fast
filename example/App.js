@@ -1,11 +1,14 @@
 import React, { Component, createRef } from 'react'
-import { SelectableGroup } from '../src'
-import Counters from './Counters'
-import List from './List'
+import { SelectableGroup } from '../src/index.js'
+import Counters from './Counters.js'
+import List from './List.js'
 
 class App extends Component {
-  state = {
-    disableFirstRow: false,
+  constructor(props) {
+    super(props)
+    this.state = {
+      disableFirstRow: false,
+    }
   }
 
   countersRef = createRef()
@@ -23,11 +26,11 @@ class App extends Component {
   }
 
   toggleFirstRow = () => {
-    this.setState({ disableFirstRow: !this.state.disableFirstRow })
+    this.setState(state => ({ disableFirstRow: !state.disableFirstRow }))
   }
 
   toggleOrder = () => {
-    this.setState({ reversed: !this.state.reversed })
+    this.setState(state => ({ reversed: !state.reversed }))
   }
 
   render() {
@@ -37,27 +40,33 @@ class App extends Component {
     const itemsToRender = disableFirstRow ? items.slice(5) : items
     const orderedItems = reversed ? itemsToRender.slice().reverse() : itemsToRender
 
-    return (
-      <div>
-        <Counters ref={this.countersRef} />
-        <button onClick={this.toggleFirstRow}>Toggle first row</button>
-        <button onClick={this.toggleOrder}>Toggle order</button>
-        <SelectableGroup
-          ref={ref => (window.selectableGroup = ref)}
-          className="main"
-          clickClassName="tick"
-          enableDeselect
-          tolerance={0}
-          deselectOnEsc={false}
-          allowClickWithoutSelected={false}
-          duringSelection={this.handleSelecting}
-          onSelectionClear={this.handleSelectionClear}
-          onSelectionFinish={this.handleSelectionFinish}
-          ignoreList={['.not-selectable']}
-        >
-          <List items={orderedItems} />
-        </SelectableGroup>
-      </div>
+    return React.createElement(
+      'div',
+      null,
+      React.createElement(Counters, { ref: this.countersRef }),
+      React.createElement(
+        'button',
+        { type: 'button', onClick: this.toggleFirstRow },
+        'Toggle first row'
+      ),
+      React.createElement('button', { type: 'button', onClick: this.toggleOrder }, 'Toggle order'),
+      React.createElement(
+        SelectableGroup,
+        {
+          ref: ref => (window.selectableGroup = ref),
+          className: 'main',
+          clickClassName: 'tick',
+          enableDeselect: true,
+          tolerance: 0,
+          deselectOnEsc: false,
+          allowClickWithoutSelected: false,
+          duringSelection: this.handleSelecting,
+          onSelectionClear: this.handleSelectionClear,
+          onSelectionFinish: this.handleSelectionFinish,
+          ignoreList: ['.not-selectable'],
+        },
+        React.createElement(List, { items: orderedItems })
+      )
     )
   }
 }

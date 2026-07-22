@@ -1,6 +1,6 @@
 import React, { Component } from 'react'
-import { SelectAll, DeselectAll } from '../src'
-import SelectableAlbum from './Album'
+import { SelectAll, DeselectAll } from '../src/index.js'
+import SelectableAlbum from './Album.js'
 
 class List extends Component {
   shouldComponentUpdate(nextProps) {
@@ -8,23 +8,34 @@ class List extends Component {
   }
 
   render() {
-    return (
-      <div>
-        <p className="not-selectable">Press ESC to clear selection</p>
-        <div>
-          <SelectAll className="selectable-button">
-            <button>Select all</button>
-          </SelectAll>
-          <DeselectAll className="selectable-button">
-            <button>Clear selection</button>
-          </DeselectAll>
-        </div>
-        <div className="albums">
-          {this.props.items.map(item => (
-            <SelectableAlbum key={item.year} title={item.title} year={item.year} />
-          ))}
-        </div>
-      </div>
+    return React.createElement(
+      'div',
+      null,
+      React.createElement('p', { className: 'not-selectable' }, 'Press ESC to clear selection'),
+      React.createElement(
+        'div',
+        null,
+        React.createElement(
+          SelectAll,
+          { className: 'selectable-button' },
+          React.createElement('button', { type: 'button' }, 'Select all')
+        ),
+        React.createElement(
+          DeselectAll,
+          { className: 'selectable-button' },
+          React.createElement('button', { type: 'button' }, 'Clear selection')
+        )
+      ),
+      React.createElement(
+        'div',
+        { className: 'albums' },
+        this.props.items.map(item => React.createElement(SelectableAlbum, {
+          key: item.year,
+          title: item.title,
+          year: item.year,
+        })
+        )
+      )
     )
   }
 }

@@ -1,6 +1,9 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
-import App from './App'
-import data from './sample-data'
+import App from './App.js'
+import data from './sample-data.js'
 
-ReactDOM.render(<App items={data} />, document.getElementById('demo-container'))
+ReactDOM.render(
+  React.createElement(App, { items: data }),
+  document.getElementById('demo-container')
+)

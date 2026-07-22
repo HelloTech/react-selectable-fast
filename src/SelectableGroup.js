@@ -1,9 +1,11 @@
 import React, { Component } from 'react'
-import { number, bool, array, string, func, node, object } from 'prop-types'
-import isNodeInRoot from './nodeInRoot'
-import getBoundsForNode, { getDocumentScroll } from './getBoundsForNode'
-import doObjectsCollide from './doObjectsCollide'
-import Selectbox from './Selectbox'
+import {
+  number, bool, array, string, func, node, object,
+} from 'prop-types'
+import isNodeInRoot from './nodeInRoot.js'
+import getBoundsForNode, { getDocumentScroll } from './getBoundsForNode.js'
+import doObjectsCollide from './doObjectsCollide.js'
+import Selectbox from './Selectbox.js'
 
 const noop = () => {}
 
@@ -309,7 +311,7 @@ class SelectableGroup extends Component {
 
       item.setState({ selected: !selected })
 
-      return (this.clickedItem = item)
+      return null
     }
 
     if (!click && isCollided) {
@@ -498,14 +500,14 @@ class SelectableGroup extends Component {
   }
 
   handleClick(e, top, left) {
-    const isMouseUpOnClickElement =
-      [...(e.target.classList || [])].indexOf(this.props.clickClassName) > -1
+    const clickedClasses = [...(e.target.classList || [])]
+    const isMouseUpOnClickElement = clickedClasses.indexOf(this.props.clickClassName) > -1
 
     if (
-      this.props.allowClickWithoutSelected ||
-      this.selectedItems.size ||
-      isMouseUpOnClickElement ||
-      this.ctrlPressed
+      this.props.allowClickWithoutSelected
+      || this.selectedItems.size
+      || isMouseUpOnClickElement
+      || this.ctrlPressed
     ) {
       this.selectItems(
         {
@@ -570,25 +572,26 @@ class SelectableGroup extends Component {
   }
 
   getGroupRef = c => (this.selectableGroup = c)
+
   getSelectboxRef = c => (this.selectbox = c)
 
   render() {
-    const inlineStyle = Object.assign({}, { position: 'relative' }, this.props.style)
-    return (
-      <this.props.component
-        ref={this.getGroupRef}
-        style={inlineStyle}
-        className={`${this.props.className} ${
+    const inlineStyle = { position: 'relative', ...this.props.style }
+    return React.createElement(
+      this.props.component,
+      {
+        ref: this.getGroupRef,
+        style: inlineStyle,
+        className: `${this.props.className} ${
           this.state.selectionMode ? this.props.selectionModeClass : ''
-        }`}
-      >
-        <Selectbox
-          ref={this.getSelectboxRef}
-          fixedPosition={this.props.fixedPosition}
-          className={this.props.selectboxClassName}
-        />
-        {this.props.children}
-      </this.props.component>
+        }`,
+      },
+      React.createElement(Selectbox, {
+        ref: this.getSelectboxRef,
+        fixedPosition: this.props.fixedPosition,
+        className: this.props.selectboxClassName,
+      }),
+      this.props.children
     )
   }
 }

@@ -1,11 +1,15 @@
 import React from 'react'
 
-const Label = ({ selecting, selected }) => (
-  <div className="album-label">
-    Selecting: <span>{`${selecting}`}</span>
-    <br />
-    Selected: <span>{`${selected}`}</span>
-  </div>
-)
+function Label({ selecting, selected }) {
+  return React.createElement(
+    'div',
+    { className: 'album-label' },
+    'Selecting: ',
+    React.createElement('span', null, `${selecting}`),
+    React.createElement('br'),
+    'Selected: ',
+    React.createElement('span', null, `${selected}`)
+  )
+}
 
 export default Label

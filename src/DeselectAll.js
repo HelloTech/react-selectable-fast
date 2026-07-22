@@ -22,14 +22,14 @@ class DeselectAllButton extends Component {
   getRootRef = c => (this.root = c)
 
   render() {
-    return (
-      <this.props.component
-        ref={this.getRootRef}
-        onClick={this.context.selectable.clearSelection}
-        className={`selectable-deselect-all ${this.props.className}`}
-      >
-        {this.props.children}
-      </this.props.component>
+    return React.createElement(
+      this.props.component,
+      {
+        ref: this.getRootRef,
+        onClick: this.context.selectable.clearSelection,
+        className: `selectable-deselect-all ${this.props.className}`,
+      },
+      this.props.children
     )
   }
 }
