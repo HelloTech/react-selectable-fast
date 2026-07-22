@@ -1,9 +1,7 @@
 import React from 'react'
-import ReactDOM from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import App from './App.js'
 import data from './sample-data.js'
 
-ReactDOM.render(
-  React.createElement(App, { items: data }),
-  document.getElementById('demo-container'),
-)
+const root = createRoot(document.getElementById('demo-container'))
+root.render(React.createElement(App, { items: data }))

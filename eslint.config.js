@@ -18,7 +18,7 @@ export default [
       },
     },
     settings: {
-      react: { version: '16.14' },
+      react: { version: 'detect' },
     },
     rules: {
       'react/prop-types': 'off',
