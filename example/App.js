@@ -22,7 +22,7 @@ class App extends Component {
   }
 
   handleSelectionClear() {
-    console.log('Cancel selection') // eslint-disable-line no-console
+    console.log('Cancel selection')
   }
 
   toggleFirstRow = () => {
@@ -47,7 +47,7 @@ class App extends Component {
       React.createElement(
         'button',
         { type: 'button', onClick: this.toggleFirstRow },
-        'Toggle first row'
+        'Toggle first row',
       ),
       React.createElement('button', { type: 'button', onClick: this.toggleOrder }, 'Toggle order'),
       React.createElement(
@@ -65,8 +65,8 @@ class App extends Component {
           onSelectionFinish: this.handleSelectionFinish,
           ignoreList: ['.not-selectable'],
         },
-        React.createElement(List, { items: orderedItems })
-      )
+        React.createElement(List, { items: orderedItems }),
+      ),
     )
   }
 }

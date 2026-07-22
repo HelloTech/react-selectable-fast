@@ -29,7 +29,7 @@ class DeselectAllButton extends Component {
         onClick: this.context.selectable.clearSelection,
         className: `selectable-deselect-all ${this.props.className}`,
       },
-      this.props.children
+      this.props.children,
     )
   }
 }

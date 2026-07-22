@@ -8,7 +8,7 @@ function Label({ selecting, selected }) {
     React.createElement('span', null, `${selecting}`),
     React.createElement('br'),
     'Selected: ',
-    React.createElement('span', null, `${selected}`)
+    React.createElement('span', null, `${selected}`),
   )
 }
 

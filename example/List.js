@@ -18,24 +18,25 @@ class List extends Component {
         React.createElement(
           SelectAll,
           { className: 'selectable-button' },
-          React.createElement('button', { type: 'button' }, 'Select all')
+          React.createElement('button', { type: 'button' }, 'Select all'),
         ),
         React.createElement(
           DeselectAll,
           { className: 'selectable-button' },
-          React.createElement('button', { type: 'button' }, 'Clear selection')
-        )
+          React.createElement('button', { type: 'button' }, 'Clear selection'),
+        ),
       ),
       React.createElement(
         'div',
         { className: 'albums' },
-        this.props.items.map(item => React.createElement(SelectableAlbum, {
-          key: item.year,
-          title: item.title,
-          year: item.year,
-        })
-        )
-      )
+        this.props.items.map(item =>
+          React.createElement(SelectableAlbum, {
+            key: item.year,
+            title: item.title,
+            year: item.year,
+          }),
+        ),
+      ),
     )
   }
 }

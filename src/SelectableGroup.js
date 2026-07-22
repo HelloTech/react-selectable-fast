@@ -1,7 +1,5 @@
 import React, { Component } from 'react'
-import {
-  number, bool, array, string, func, node, object,
-} from 'prop-types'
+import { number, bool, array, string, func, node, object } from 'prop-types'
 import isNodeInRoot from './nodeInRoot.js'
 import getBoundsForNode, { getDocumentScroll } from './getBoundsForNode.js'
 import doObjectsCollide from './doObjectsCollide.js'
@@ -234,12 +232,12 @@ class SelectableGroup extends Component {
 
     const top = this.applyContainerScroll(
       eventTop - this.scrollBounds.top,
-      scrollTop - documentScrollTop
+      scrollTop - documentScrollTop,
     )
 
     let boxTop = this.applyContainerScroll(
       this.mouseDownData.boxTop - this.scrollBounds.top,
-      this.mouseDownData.scrollTop - documentScrollTop
+      this.mouseDownData.scrollTop - documentScrollTop,
     )
 
     const boxHeight = boxTop - top
@@ -250,7 +248,7 @@ class SelectableGroup extends Component {
 
     const boxLeft = this.applyContainerScroll(
       Math.min(leftContainerRelative - bowWidth, leftContainerRelative),
-      -documentScrollLeft
+      -documentScrollLeft,
     )
 
     this.selectbox.setState(
@@ -265,7 +263,7 @@ class SelectableGroup extends Component {
         this.updateSelecting()
         this.props.duringSelection([...this.selectingItems])
         this.mouseMoveStarted = false
-      }
+      },
     )
   }
 
@@ -381,7 +379,7 @@ class SelectableGroup extends Component {
     }
 
     const shouldBeIgnored = this.ignoreListNodes.some(
-      ignoredNode => target === ignoredNode || ignoredNode.contains(target)
+      ignoredNode => target === ignoredNode || ignoredNode.contains(target),
     )
 
     this.ignoreCheckCache.set(target, shouldBeIgnored)
@@ -422,7 +420,7 @@ class SelectableGroup extends Component {
           left: e.pageX,
           offsetWidth: 0,
           offsetHeight: 0,
-        }
+        },
       )
       if (!collides) return
     }
@@ -504,10 +502,10 @@ class SelectableGroup extends Component {
     const isMouseUpOnClickElement = clickedClasses.indexOf(this.props.clickClassName) > -1
 
     if (
-      this.props.allowClickWithoutSelected
-      || this.selectedItems.size
-      || isMouseUpOnClickElement
-      || this.ctrlPressed
+      this.props.allowClickWithoutSelected ||
+      this.selectedItems.size ||
+      isMouseUpOnClickElement ||
+      this.ctrlPressed
     ) {
       this.selectItems(
         {
@@ -516,7 +514,7 @@ class SelectableGroup extends Component {
           offsetWidth: 0,
           offsetHeight: 0,
         },
-        { click: true }
+        { click: true },
       )
 
       this.props.onSelectionFinish([...this.selectedItems], [...this.deselectedItems])
@@ -591,7 +589,7 @@ class SelectableGroup extends Component {
         fixedPosition: this.props.fixedPosition,
         className: this.props.selectboxClassName,
       }),
-      this.props.children
+      this.props.children,
     )
   }
 }

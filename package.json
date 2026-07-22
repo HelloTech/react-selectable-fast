@@ -9,11 +9,11 @@
   "main": "src/index.js",
   "type": "module",
   "scripts": {
+    "prepare": "husky",
     "prepublishOnly": "npm run lint",
     "prettier": "npx prettier --write src/**/*.js *.js",
-    "lint": "npx eslint --fix --ext js .",
-    "format": "npm run prettier && npm run lint",
-    "precommit": "lint-staged"
+    "lint": "npx eslint --fix .",
+    "format": "npm run prettier && npm run lint"
   },
   "lint-staged": {
     "*.js": [
@@ -49,16 +49,16 @@
     "react-dom": ">=15.0.0"
   },
   "devDependencies": {
-    "eslint": "^8.57.1",
-    "eslint-config-airbnb": "^19.0.4",
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "husky": "^0.14.3",
+    "globals": "^17.7.0",
+    "husky": "^9.1.7",
     "lint-staged": "^17.1.1",
-    "prettier": "^1.12.1",
-    "react": "^16.3.2",
-    "react-dom": "^16.3.2"
+    "prettier": "^3.9.6",
+    "react": "^16.14.0",
+    "react-dom": "^16.14.0"
   }
 }

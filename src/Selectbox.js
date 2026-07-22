@@ -23,7 +23,6 @@ class Selectbox extends Component {
   }
 
   // called externally via a ref held by SelectableGroup, not from within this class
-  // eslint-disable-next-line react/no-unused-class-component-methods
   getRef = () => this.selectbox
 
   getSelectboxRef = c => (this.selectbox = c)
@@ -42,12 +41,12 @@ class Selectbox extends Component {
     return React.createElement(
       'div',
       null,
-      this.state.isBoxSelecting
-        && React.createElement('div', {
+      this.state.isBoxSelecting &&
+        React.createElement('div', {
           ref: this.getSelectboxRef,
           style: boxStyle,
           className: this.props.className,
-        })
+        }),
     )
   }
 }

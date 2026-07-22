@@ -29,7 +29,7 @@ class SelectAllButton extends Component {
         className: `selectable-select-all ${this.props.className}`,
         onClick: this.context.selectable.selectAll,
       },
-      this.props.children
+      this.props.children,
     )
   }
 }

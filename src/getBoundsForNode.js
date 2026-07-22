@@ -2,13 +2,13 @@ export function getDocumentScroll() {
   const documentScrollTop = Math.max(
     window.pageYOffset,
     document.documentElement.scrollTop,
-    document.body.scrollTop
+    document.body.scrollTop,
   )
 
   const documentScrollLeft = Math.max(
     window.pageXOffset,
     document.documentElement.scrollLeft,
-    document.body.scrollLeft
+    document.body.scrollLeft,
   )
 
   return { documentScrollTop, documentScrollLeft }

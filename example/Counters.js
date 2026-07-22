@@ -9,23 +9,18 @@ class Counters extends Component {
     }
   }
 
-  // called externally via a ref held by App, not from within this class
-  // eslint-disable-next-line react/no-unused-class-component-methods
   handleSelecting = selectingItems => {
     if (selectingItems.length !== this.state.selectingItems.length) {
       this.setState({ selectingItems })
     }
   }
 
-  // called externally via a ref held by App, not from within this class
-  // eslint-disable-next-line react/no-unused-class-component-methods
   handleSelectionFinish = selectedItems => {
     this.setState({
       selectedItems,
       selectingItems: [],
     })
 
-    // eslint-disable-next-line no-console
     console.log(`Finished selection ${selectedItems.length}`)
   }
 
@@ -41,7 +36,7 @@ class Counters extends Component {
       'Selected: ',
       React.createElement('span', { className: 'counter' }, selectedItems.length),
       React.createElement('br'),
-      React.createElement('br')
+      React.createElement('br'),
     )
   }
 }
