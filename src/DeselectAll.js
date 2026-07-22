@@ -1,5 +1,6 @@
 import React, { Component } from 'react'
 import { object, node } from 'prop-types'
+import SelectableContext from './SelectableContext.js'
 
 class DeselectAllButton extends Component {
   static propTypes = {
@@ -11,9 +12,7 @@ class DeselectAllButton extends Component {
     component: 'div',
   }
 
-  static contextTypes = {
-    selectable: object,
-  }
+  static contextType = SelectableContext
 
   componentDidMount() {
     this.root.addEventListener('mousedown', e => e.stopPropagation())
@@ -26,7 +25,7 @@ class DeselectAllButton extends Component {
       this.props.component,
       {
         ref: this.getRootRef,
-        onClick: this.context.selectable.clearSelection,
+        onClick: this.context.clearSelection,
         className: `selectable-deselect-all ${this.props.className}`,
       },
       this.props.children,

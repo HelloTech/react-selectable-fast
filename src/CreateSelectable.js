@@ -1,6 +1,7 @@
 import React, { Component } from 'react'
-import { object, bool } from 'prop-types'
+import { bool } from 'prop-types'
 import getBoundsForNode from './getBoundsForNode.js'
+import SelectableContext from './SelectableContext.js'
 
 const createSelectable = WrappedComponent =>
   class SelectableItem extends Component {
@@ -12,9 +13,7 @@ const createSelectable = WrappedComponent =>
       selected: false,
     }
 
-    static contextTypes = {
-      selectable: object,
-    }
+    static contextType = SelectableContext
 
     constructor(props) {
       super(props)
@@ -29,12 +28,12 @@ const createSelectable = WrappedComponent =>
     }
 
     componentWillUnmount() {
-      this.context.selectable.unregister(this)
+      this.context.unregister(this)
     }
 
     registerSelectable = containerScroll => {
       this.bounds = getBoundsForNode(this.node, containerScroll)
-      this.context.selectable.register(this)
+      this.context.register(this)
     }
 
     selectableRef = ref => (this.node = ref)

@@ -4,6 +4,7 @@ import isNodeInRoot from './nodeInRoot.js'
 import getBoundsForNode, { getDocumentScroll } from './getBoundsForNode.js'
 import doObjectsCollide from './doObjectsCollide.js'
 import Selectbox from './Selectbox.js'
+import SelectableContext from './SelectableContext.js'
 
 const noop = () => {}
 
@@ -79,10 +80,6 @@ class SelectableGroup extends Component {
     delta: 1,
   }
 
-  static childContextTypes = {
-    selectable: object,
-  }
-
   constructor(props) {
     super(props)
     this.state = { selectionMode: false }
@@ -101,17 +98,13 @@ class SelectableGroup extends Component {
       '.selectable-select-all',
       '.selectable-deselect-all',
     ])
-  }
 
-  getChildContext() {
-    return {
-      selectable: {
-        register: this.registerSelectable,
-        unregister: this.unregisterSelectable,
-        selectAll: this.selectAll,
-        clearSelection: this.clearSelection,
-        getScrolledContainer: () => this.scrollContainer,
-      },
+    this.contextValue = {
+      register: this.registerSelectable,
+      unregister: this.unregisterSelectable,
+      selectAll: this.selectAll,
+      clearSelection: this.clearSelection,
+      getScrolledContainer: () => this.scrollContainer,
     }
   }
 
@@ -576,20 +569,24 @@ class SelectableGroup extends Component {
   render() {
     const inlineStyle = { position: 'relative', ...this.props.style }
     return React.createElement(
-      this.props.component,
-      {
-        ref: this.getGroupRef,
-        style: inlineStyle,
-        className: `${this.props.className} ${
-          this.state.selectionMode ? this.props.selectionModeClass : ''
-        }`,
-      },
-      React.createElement(Selectbox, {
-        ref: this.getSelectboxRef,
-        fixedPosition: this.props.fixedPosition,
-        className: this.props.selectboxClassName,
-      }),
-      this.props.children,
+      SelectableContext.Provider,
+      { value: this.contextValue },
+      React.createElement(
+        this.props.component,
+        {
+          ref: this.getGroupRef,
+          style: inlineStyle,
+          className: `${this.props.className} ${
+            this.state.selectionMode ? this.props.selectionModeClass : ''
+          }`,
+        },
+        React.createElement(Selectbox, {
+          ref: this.getSelectboxRef,
+          fixedPosition: this.props.fixedPosition,
+          className: this.props.selectboxClassName,
+        }),
+        this.props.children,
+      ),
     )
   }
 }
